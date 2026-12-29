@@ -1,6 +1,3 @@
-import type { SVGAttributes } from "react";
-import { Sparkles } from "lucide-react";
-
 export const Logo = ({ className = "" }: { className?: string }) => {
   return (
     <div className={`flex items-center gap-2.5 font-display font-extrabold tracking-tight text-xl ${className}`}>

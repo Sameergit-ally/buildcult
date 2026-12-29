@@ -1,5 +1,6 @@
 import React from "react";
-import Header, { type NavigationSection } from "@/components/ui/hero-01-utils/header";
+import Header from "@/components/ui/hero-01-utils/header";
+import { getSiteNavigation } from "@/lib/navigation";
 import DottedTrailCursor from "@/components/ui/dotted-trail-cursor";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,10 +13,10 @@ import {
   Boxes,
   Users2,
   Workflow,
-  ArrowUpRight,
-  Code2,
-  Rocket
+  ArrowUpRight
 } from "lucide-react";
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export interface ServicesPageProps {
   onBackToHome?: () => void;
@@ -74,46 +75,10 @@ const WHAT_WE_OFFER = [
 ];
 
 export function ServicesPage({ onBackToHome, onJoinClick }: ServicesPageProps) {
-  const navigationData: NavigationSection[] = [
-    {
-      title: "Home",
-      href: "#",
-      onClick: (e) => {
-        e.preventDefault();
-        if (onBackToHome) onBackToHome();
-      },
-    },
-    {
-      title: "Core",
-      href: "#core",
-      onClick: (e) => {
-        e.preventDefault();
-        window.location.hash = "#core";
-      },
-    },
-    {
-      title: "Services",
-      href: "#services",
-      isActive: true,
-    },
-    {
-      title: "Future Events",
-      href: "#future-events",
-      onClick: (e) => {
-        e.preventDefault();
-        window.location.hash = "#future-events";
-      },
-    },
-    {
-      title: "Join Us",
-      href: "#join-us",
-      onClick: (e) => {
-        e.preventDefault();
-        if (onJoinClick) onJoinClick();
-        else window.location.hash = "#join-us";
-      },
-    },
-  ];
+  const navigationData = getSiteNavigation("services", {
+    onHome: onBackToHome,
+    onJoin: onJoinClick,
+  });
 
   return (
     <DottedTrailCursor>
@@ -260,7 +225,7 @@ export function ServicesPage({ onBackToHome, onJoinClick }: ServicesPageProps) {
       </main>
 
       <footer className="py-8 text-center text-sm glass-subtext">
-        <p>&copy; {new Date().getFullYear()} BUILDCULT · A System Built to Create.</p>
+        <p>&copy; {CURRENT_YEAR} BUILDCULT · A System Built to Create.</p>
       </footer>
     </div>
     </DottedTrailCursor>

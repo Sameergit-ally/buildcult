@@ -16,6 +16,8 @@ export interface CollaborateModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export function CollaborateModal({ open, onOpenChange }: CollaborateModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -176,7 +178,7 @@ export function CollaborateModal({ open, onOpenChange }: CollaborateModalProps) 
             <Mail className="h-3.5 w-3.5 text-primary" />
             <span>Direct: aman@buildcult.dev</span>
           </div>
-          <span>BUILDCULT &copy; {new Date().getFullYear()}</span>
+          <span>BUILDCULT &copy; {CURRENT_YEAR}</span>
         </div>
       </SheetContent>
     </Sheet>

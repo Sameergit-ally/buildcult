@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: "How does recruitment work?",
-    a: "Pick a department (Technical, Design, Marketing, Events, Content), submit your proof-of-work, and our core crew reviews it in 3-5 days.",
+    a: "Pick a department (Operations, Growth & Marketing, Creativity), submit your proof-of-work, and our core crew reviews it in 3-5 days.",
   },
   {
     q: "Is there any membership fee?",
