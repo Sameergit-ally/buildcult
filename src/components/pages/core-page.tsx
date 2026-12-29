@@ -1,21 +1,68 @@
 import React from "react";
-import Header from "@/components/ui/hero-01-utils/header";
-import { getSiteNavigation } from "@/lib/navigation";
+import Header, { type NavigationSection } from "@/components/ui/hero-01-utils/header";
 import CoreSection from "@/components/ui/core-section";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { GridPulse } from "@/components/ui/grid-pulse";
-
-const CURRENT_YEAR = new Date().getFullYear();
 
 export interface CorePageProps {
   onBackToHome?: () => void;
 }
 
 export function CorePage({ onBackToHome }: CorePageProps) {
-  const navigationData = getSiteNavigation("core", {
-    onHome: onBackToHome,
-  });
+  const navigationData: NavigationSection[] = [
+    {
+      title: "Home",
+      href: "#",
+      onClick: (e) => {
+        e.preventDefault();
+        if (onBackToHome) onBackToHome();
+      },
+    },
+    {
+      title: "Core",
+      href: "#core",
+      isActive: true,
+    },
+    {
+      title: "Past Events",
+      href: "#past-events",
+      onClick: (e) => {
+        e.preventDefault();
+        if (onBackToHome) {
+          onBackToHome();
+          setTimeout(() => {
+            const el = document.getElementById("past-events");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }, 100);
+        }
+      },
+    },
+    {
+      title: "Future Events",
+      href: "#future-events",
+      onClick: (e) => {
+        e.preventDefault();
+        window.location.hash = "#future-events";
+      },
+    },
+    {
+      title: "Services",
+      href: "#services",
+      onClick: (e) => {
+        e.preventDefault();
+        window.location.hash = "#services";
+      },
+    },
+    {
+      title: "Join Us",
+      href: "#join-us",
+      onClick: (e) => {
+        e.preventDefault();
+        window.location.hash = "#join-us";
+      },
+    },
+  ];
 
   return (
     <div className="relative min-h-screen bg-background text-foreground flex flex-col overflow-hidden">
@@ -56,7 +103,7 @@ export function CorePage({ onBackToHome }: CorePageProps) {
         </main>
 
         <footer className="py-8 text-center text-sm glass-subtext">
-          <p>&copy; {CURRENT_YEAR} BUILDCULT. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} BUILDCULT. All rights reserved.</p>
         </footer>
       </div>
     </div>

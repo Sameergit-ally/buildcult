@@ -46,7 +46,7 @@ const FAQ_DATA: FaqItem[] = [
     category: "Recruitment",
     question: "How does the recruitment process work?",
     answer:
-      "You pick one of our 3 departments (Operations, Growth & Marketing, or Creativity) on the Join Us page, fill out the application with your proof-of-work, and submit. Our core team reviews every application within 3 to 5 business days and invites shortlisted candidates for a conversation.",
+      "You pick one of our 5 departments (Technical, Design, Marketing & Growth, Event Management, or Content & Social Media) on the Join Us page, fill out the application with your proof-of-work, and submit. Our core team reviews every application within 3 to 5 business days and invites shortlisted candidates for a conversation.",
   },
   {
     category: "Recruitment",

@@ -437,14 +437,6 @@ export function JoinUsPage({ onBackToHome }: JoinUsPageProps) {
         status: "new",
       };
 
-      if (!supabase) {
-        setSubmitError(
-          "Application submissions are temporarily unavailable (database not configured). Please reach out via our Contact page or socials."
-        );
-        setIsSubmitting(false);
-        return;
-      }
-
       // Perform Supabase INSERT without calling .select()
       const { error } = await supabase.from("applications").insert(row);
 

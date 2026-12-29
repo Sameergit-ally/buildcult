@@ -15,8 +15,8 @@ export const CORE_MEMBERS: LanyardMember[] = [
     tone: 1,
     links: [
       { label: "armaan@buildcult.dev", href: "mailto:armaan@buildcult.dev" },
-      { label: "x.com/Syntactician02", href: "https://x.com/Syntactician02" },
-      { label: "linkedin/syntactician02", href: "https://www.linkedin.com/in/syntactician02/" },
+      { label: "x.com/buildcult", href: "https://x.com/Build_Cult" },
+      { label: "linkedin/buildcult", href: "https://www.linkedin.com/company/buildcult/about/" },
     ],
   },
   {
@@ -30,8 +30,8 @@ export const CORE_MEMBERS: LanyardMember[] = [
     tone: 2,
     links: [
       { label: "aman@buildcult.dev", href: "mailto:aman@buildcult.dev" },
-      { label: "x.com/amanmahtoirl", href: "https://x.com/amanmahtoirl" },
-      { label: "linkedin/amanmahto07", href: "https://www.linkedin.com/in/amanmahto07/" },
+      { label: "x.com/aman", href: "https://x.com" },
+      { label: "linkedin/aman", href: "https://linkedin.com" },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const CORE_MEMBERS: LanyardMember[] = [
     tone: 3,
     links: [
       { label: "pragya@buildcult.dev", href: "mailto:pragya@buildcult.dev" },
-      { label: "x.com/MalasiPragya", href: "https://x.com/MalasiPragya" },
-      { label: "linkedin/pragya-malasi", href: "https://www.linkedin.com/in/pragya-malasi-09a15137b/" },
+      { label: "x.com/buildcult", href: "https://x.com/Build_Cult" },
+      { label: "linkedin/buildcult", href: "https://www.linkedin.com/company/buildcult/about/" },
     ],
   },
   {
@@ -60,8 +60,8 @@ export const CORE_MEMBERS: LanyardMember[] = [
     tone: 1,
     links: [
       { label: "sameer@buildcult.dev", href: "mailto:sameer@buildcult.dev" },
-      { label: "linkedin/sameer-chandeliya", href: "https://www.linkedin.com/in/sameer-chandeliya-387b75381/" },
-      { label: "ig/sameerkauniverse_", href: "https://www.instagram.com/sameerkauniverse_/" },
+      { label: "github/buildcult", href: "https://github.com" },
+      { label: "x.com/buildcult", href: "https://x.com/Build_Cult" },
     ],
   },
   {
@@ -75,8 +75,8 @@ export const CORE_MEMBERS: LanyardMember[] = [
     tone: 3,
     links: [
       { label: "rishita@buildcult.dev", href: "mailto:rishita@buildcult.dev" },
-      { label: "linkedin/rishita-anand", href: "https://www.linkedin.com/in/rishita-anand-4558b1382/" },
-      { label: "ig/riishitaa.a", href: "https://www.instagram.com/riishitaa.a/" },
+      { label: "instagram/buildcult", href: "https://www.instagram.com/buildcult/" },
+      { label: "x.com/buildcult", href: "https://x.com/Build_Cult" },
     ],
   },
   {
@@ -90,8 +90,8 @@ export const CORE_MEMBERS: LanyardMember[] = [
     tone: 4,
     links: [
       { label: "saiansh@buildcult.dev", href: "mailto:saiansh@buildcult.dev" },
-      { label: "linkedin/saiansh-madan", href: "https://www.linkedin.com/in/saiansh-madan/" },
-      { label: "ig/just.sai__", href: "https://www.instagram.com/just.sai__/" },
+      { label: "x.com/buildcult", href: "https://x.com/Build_Cult" },
+      { label: "instagram/buildcult", href: "https://www.instagram.com/buildcult/" },
     ],
   },
   {
@@ -105,8 +105,8 @@ export const CORE_MEMBERS: LanyardMember[] = [
     tone: 5,
     links: [
       { label: "angel@buildcult.dev", href: "mailto:angel@buildcult.dev" },
-      { label: "linkedin/angel", href: "https://www.linkedin.com/in/angel-261952376/" },
-      { label: "ig/_.ang.elll_", href: "https://www.instagram.com/_.ang.elll_/" },
+      { label: "instagram/buildcult", href: "https://www.instagram.com/buildcult/" },
+      { label: "x.com/buildcult", href: "https://x.com/Build_Cult" },
     ],
   },
 ];

@@ -61,7 +61,7 @@ export function AboutPage({ onBackToHome, onJoinClick, onContactClick }: AboutPa
     {
       year: "2026",
       title: "The Cult Protocol",
-      desc: "Launching full-stack project incubation squads, interactive web design services, and opening community recruitment across 3 core departments.",
+      desc: "Launching full-stack project incubation squads, interactive web design services, and opening community recruitment across 5 specialized departments.",
     },
   ];
 

@@ -41,21 +41,19 @@ export type HeaderProps = {
   onCollaborateClick?: () => void;
 };
 
-const CURRENT_YEAR = new Date().getFullYear();
-
 export const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return localStorage.getItem("theme") !== "light";
-  });
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    } else {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light") {
+      setIsDark(false);
       document.documentElement.classList.remove("dark");
+    } else {
+      setIsDark(true);
+      document.documentElement.classList.add("dark");
     }
-  }, [isDark]);
+  }, []);
 
   const toggleTheme = () => {
     const nextDark = !isDark;
@@ -286,7 +284,7 @@ export const Header = ({
                   </div>
 
                   <p className="text-xs text-muted-foreground">
-                    &copy; {CURRENT_YEAR} BUILDCULT. All rights reserved.
+                    &copy; {new Date().getFullYear()} BUILDCULT. All rights reserved.
                   </p>
                 </div>
               </SheetContent>

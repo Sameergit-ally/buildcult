@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { type EventCardData } from "@/components/ui/course-design-cards";
 import { Button } from "@/components/ui/button";
+import { AdmitOneTicket } from "@/components/ui/admit-one-ticket";
 import {
   Download,
   Share2,
@@ -10,6 +11,7 @@ import {
   MapPin,
   X,
   AlertCircle,
+  Users,
   ShieldCheck,
   FileText,
 } from "lucide-react";
@@ -444,33 +446,47 @@ export function EventPassModal({
               </p>
             </div>
 
-            {/* STATIC PASS PREVIEW (Interactive holographic card paused for now) */}
-            <div className="py-2 flex justify-center items-center w-full">
-              <div className="w-full max-w-lg rounded-2xl border border-orange-300/60 bg-gradient-to-br from-[#FFFBF5] via-[#FFEDD5] to-[#FED7AA] p-6 text-[#2A1810] shadow-lg space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest">
-                    BUILDCULT PRESENTS
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/80 border border-orange-400/40 font-mono text-xs font-bold text-orange-600">
-                    #{ticketId}
-                  </span>
-                </div>
-                <div className="space-y-1">
-                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
-                    {event.title}
-                  </p>
-                  <h4 className="text-2xl sm:text-3xl font-extrabold tracking-tight uppercase truncate">
-                    {holderName}
-                  </h4>
-                  <p className="font-mono text-xs text-[#7C5E4E] uppercase">
-                    TEAM: <strong className="text-[#2A1810]">{teamName}</strong> · LEADER:{" "}
-                    <strong className="text-[#2A1810]">{leaderName}</strong>
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-[#5a3520]/15 flex items-center justify-between font-mono text-[11px] text-[#7C5E4E]">
-                  <span>{event.location || "WORLDWIDE"} · {event.date}</span>
-                  <span className="font-bold text-orange-600">ADMIT ONE</span>
-                </div>
+            {/* LIVE SHADER TICKET */}
+            <div className="py-2 flex justify-center items-center w-full overflow-hidden">
+              <div className="w-full flex justify-center items-center">
+                <AdmitOneTicket
+                  name={holderName}
+                  teamName={teamName}
+                  leaderName={leaderName}
+                  presenter="BUILDCULT PRESENTS"
+                  event="JAN HACKATHON 2026"
+                  venue={event.location || "WORLDWIDE"}
+                  dates={event.date}
+                  stubText="ADMIT ONE"
+                  watermark="2026"
+                  width={Math.min(580, typeof window !== "undefined" ? window.innerWidth - 64 : 580)}
+                  tilt={{
+                    maxTilt: 10,
+                    scale: 1.02,
+                    glare: 0.15,
+                  }}
+                  texture={TICKET_STYLE.texture}
+                  layout={{
+                    ...TICKET_STYLE.layout,
+                    padding: 57 / 741,
+                    labelTop: 54 / 741,
+                    labelSize: 18 / 741,
+                    labelLead: 24 / 741,
+                    labelTracking: 0.02,
+                    nameTop: 165 / 741,
+                    nameSize: 58 / 741,
+                    nameLead: 58 / 741,
+                    nameTracking: -0.015,
+                    footerTop: 345 / 741,
+                    footerSize: 18 / 741,
+                    footerTracking: 0.02,
+                    stubSize: 62 / 741,
+                    stubTracking: 0,
+                    stubOpacity: 0.9,
+                    watermarkSize: 138 / 741,
+                    watermarkOpacity: 0.55,
+                  }}
+                />
               </div>
             </div>
 

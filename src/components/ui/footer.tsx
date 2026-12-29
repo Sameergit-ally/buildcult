@@ -47,8 +47,6 @@ const XTwitterIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
   </svg>
 );
 
-const CURRENT_YEAR = new Date().getFullYear();
-
 export function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -182,7 +180,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs glass-subtext">
-          <p>&copy; {CURRENT_YEAR} BUILDCULT. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} BUILDCULT. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="#info" className="hover:text-white transition">
               FAQ & Privacy

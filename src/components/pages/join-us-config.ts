@@ -1,14 +1,18 @@
 import {
+  Code2,
   Palette,
   TrendingUp,
   Calendar,
+  Share2,
   type LucideIcon,
 } from "lucide-react";
 
 export type DepartmentKey =
-  | "operations"
-  | "growth_marketing"
-  | "creativity";
+  | "technical"
+  | "design"
+  | "marketing_growth"
+  | "event_management"
+  | "content_social";
 
 export interface DepartmentMeta {
   id: DepartmentKey;
@@ -19,26 +23,40 @@ export interface DepartmentMeta {
 }
 
 export const DEPARTMENTS: Record<DepartmentKey, DepartmentMeta> = {
-  operations: {
-    id: "operations",
-    name: "Operations",
-    oneLiner: "Operations - events, logistics, speakers & on-ground execution",
-    icon: Calendar,
-    badge: "Events & Execution",
+  technical: {
+    id: "technical",
+    name: "Technical",
+    oneLiner: "Technical - build products, ship code",
+    icon: Code2,
+    badge: "Core Engineering",
   },
-  growth_marketing: {
-    id: "growth_marketing",
-    name: "Growth & Marketing",
-    oneLiner: "Growth & Marketing - sponsors, outreach, partnerships & scale",
+  design: {
+    id: "design",
+    name: "Design",
+    oneLiner: "Design - UI/UX, branding, motion",
+    icon: Palette,
+    badge: "Visual & Motion",
+  },
+  marketing_growth: {
+    id: "marketing_growth",
+    name: "Marketing & Growth",
+    oneLiner: "Marketing & Growth - sponsors, outreach, growth",
     icon: TrendingUp,
     badge: "Community & Scale",
   },
-  creativity: {
-    id: "creativity",
-    name: "Creativity",
-    oneLiner: "Creativity - design, UI/UX, reels, branding & content",
-    icon: Palette,
-    badge: "Design & Media",
+  event_management: {
+    id: "event_management",
+    name: "Event Management",
+    oneLiner: "Event Management - logistics, speakers, on-ground ops",
+    icon: Calendar,
+    badge: "Operations & IRL",
+  },
+  content_social: {
+    id: "content_social",
+    name: "Content & Social Media",
+    oneLiner: "Content & Social Media - posts, reels, writing",
+    icon: Share2,
+    badge: "Media & Editorial",
   },
 };
 
@@ -81,46 +99,62 @@ export const HEARD_FROM_OPTIONS = [
 ];
 
 export const DEPARTMENT_CONFIG: Record<DepartmentKey, FieldConfig[]> = {
-  operations: [
+  technical: [
     {
-      name: "areas",
-      label: "Operations & Execution Areas",
+      name: "skills",
+      label: "Technical Skills / Domains",
       type: "multiselect",
       required: true,
       options: [
-        "Event Logistics",
-        "Venue & Stage Management",
-        "Speaker & Guest Management",
-        "Volunteer & Team Coordination",
-        "Registration & On-ground Ops",
-        "Community Administration",
+        "Frontend",
+        "Backend",
+        "Full Stack",
+        "AI/ML",
+        "App Dev",
+        "DevOps",
+        "Web3",
+        "DSA / Competitive Programming",
         "Other",
       ],
       allowOtherInput: true,
-      helpText: "Select domains you are comfortable executing",
+      helpText: "Select all that apply",
     },
     {
-      name: "event_experience",
-      label: "Have you organised, managed, or volunteered at any event? Tell us about it",
+      name: "level",
+      label: "Proficiency Level",
+      type: "select",
+      required: true,
+      options: ["Beginner", "Intermediate", "Advanced"],
+      placeholder: "Select your experience level",
+    },
+    {
+      name: "github_url",
+      label: "GitHub Profile or Repository URL",
+      type: "url",
+      required: true,
+      placeholder: "github.com/your-username",
+    },
+    {
+      name: "portfolio_url",
+      label: "Portfolio or Live Project Link",
+      type: "url",
+      required: false,
+      placeholder: "https://yourportfolio.dev",
+    },
+    {
+      name: "project_description",
+      label: "Describe one project you built: what it does, tech stack, your role",
       type: "textarea",
       required: true,
       minLength: 20,
-      placeholder: "Describe the event size, your responsibilities, and how you handled on-ground challenges...",
+      placeholder: "Tell us about the problem it solved, libraries/tools used, and your key contribution...",
     },
     {
-      name: "speaker_cancels_plan",
-      label: "A speaker cancels 2 hours before the event. What do you do?",
-      type: "textarea",
-      required: true,
-      minLength: 20,
-      placeholder: "Contingency plan, audience management, alternative activity or buffer fill...",
-    },
-    {
-      name: "weekend_availability",
-      label: "Availability for Weekend Events / Hackathons",
+      name: "hackathon_experience",
+      label: "Hackathon Experience",
       type: "radio",
       required: true,
-      options: ["Yes", "Sometimes", "No"],
+      options: ["Yes", "No"],
     },
     {
       name: "hours_per_week",
@@ -132,7 +166,60 @@ export const DEPARTMENT_CONFIG: Record<DepartmentKey, FieldConfig[]> = {
     },
   ],
 
-  growth_marketing: [
+  design: [
+    {
+      name: "areas",
+      label: "Design Focus Areas",
+      type: "multiselect",
+      required: true,
+      options: ["UI/UX", "Graphic Design", "Motion / Video", "Branding", "3D", "Other"],
+      allowOtherInput: true,
+      helpText: "Select all areas you practice",
+    },
+    {
+      name: "tools",
+      label: "Tools You Use",
+      type: "multiselect",
+      required: true,
+      options: [
+        "Figma",
+        "Photoshop",
+        "Illustrator",
+        "Canva",
+        "After Effects",
+        "Blender",
+        "Premiere Pro",
+        "Other",
+      ],
+      allowOtherInput: true,
+      helpText: "Select primary creative software",
+    },
+    {
+      name: "portfolio_url",
+      label: "Portfolio URL (Behance / Dribbble / Drive / Figma)",
+      type: "url",
+      required: true,
+      placeholder: "behance.net/username or figma.com/@profile",
+    },
+    {
+      name: "design_thinking",
+      label: "Share your best work and explain your design thinking",
+      type: "textarea",
+      required: true,
+      minLength: 20,
+      placeholder: "Walk us through your thought process, user problem, iterations, and final outcome...",
+    },
+    {
+      name: "hours_per_week",
+      label: "Weekly Availability",
+      type: "select",
+      required: true,
+      options: HOURS_OPTIONS,
+      placeholder: "Select weekly commitment",
+    },
+  ],
+
+  marketing_growth: [
     {
       name: "areas",
       label: "Growth & Marketing Focus",
@@ -140,10 +227,10 @@ export const DEPARTMENT_CONFIG: Record<DepartmentKey, FieldConfig[]> = {
       required: true,
       options: [
         "Sponsorship / Outreach",
-        "Partnerships & Collaborations",
+        "Partnerships",
         "Campus Ambassador",
         "Growth Marketing",
-        "Community & Email Growth",
+        "Email / Community Growth",
         "Other",
       ],
       allowOtherInput: true,
@@ -182,61 +269,90 @@ export const DEPARTMENT_CONFIG: Record<DepartmentKey, FieldConfig[]> = {
     },
   ],
 
-  creativity: [
+  event_management: [
     {
       name: "areas",
-      label: "Creative Focus Areas",
+      label: "Operations & Event Areas",
       type: "multiselect",
       required: true,
       options: [
-        "UI/UX & Product Design",
-        "Graphic Design & Branding",
-        "Video Editing & Reels",
-        "Motion Graphics / 3D",
-        "Content Writing & Copy",
-        "Social Media & Photography",
+        "Logistics",
+        "Venue Management",
+        "Speaker Management",
+        "Volunteer Coordination",
+        "Registration / On-ground Operations",
         "Other",
       ],
       allowOtherInput: true,
-      helpText: "Select all creative areas you practice",
+      helpText: "Select domains you are comfortable executing",
     },
     {
-      name: "tools",
-      label: "Tools You Use",
-      type: "multiselect",
-      required: true,
-      options: [
-        "Figma",
-        "Photoshop",
-        "Illustrator",
-        "Canva",
-        "After Effects",
-        "Premiere Pro",
-        "CapCut",
-        "Blender",
-        "Other",
-      ],
-      allowOtherInput: true,
-      helpText: "Select your primary creative tools",
-    },
-    {
-      name: "portfolio_url",
-      label: "Portfolio / Work Sample URL (Behance / Figma / Drive / Reels)",
-      type: "url",
-      required: true,
-      placeholder: "behance.net/username or drive.google.com/...",
-    },
-    {
-      name: "creative_thinking",
-      label: "Share your best creative work & explain your thought process",
+      name: "event_experience",
+      label: "Have you organised or volunteered at any event? Tell us about it",
       type: "textarea",
       required: true,
       minLength: 20,
-      placeholder: "Walk us through the concept, hook/storytelling, iterations, and final outcome...",
+      placeholder: "Describe the event size, your responsibilities, and how you handled on-ground challenges...",
+    },
+    {
+      name: "speaker_cancels_plan",
+      label: "A speaker cancels 2 hours before the event. What do you do?",
+      type: "textarea",
+      required: true,
+      minLength: 20,
+      placeholder: "Contingency plan, audience management, alternative activity or buffer fill...",
+    },
+    {
+      name: "weekend_availability",
+      label: "Availability for Weekend Events / Hackathons",
+      type: "radio",
+      required: true,
+      options: ["Yes", "Sometimes", "No"],
+    },
+    {
+      name: "hours_per_week",
+      label: "Weekly Availability",
+      type: "select",
+      required: true,
+      options: HOURS_OPTIONS,
+      placeholder: "Select weekly commitment",
+    },
+  ],
+
+  content_social: [
+    {
+      name: "areas",
+      label: "Content & Creation Areas",
+      type: "multiselect",
+      required: true,
+      options: [
+        "Social Media Management",
+        "Content Writing",
+        "Video Editing / Reels",
+        "Photography",
+        "Newsletter / Blog",
+        "Other",
+      ],
+      allowOtherInput: true,
+      helpText: "Select forms of content you create",
+    },
+    {
+      name: "handle",
+      label: "Social Media Handle (Instagram / X / LinkedIn)",
+      type: "text",
+      required: false,
+      placeholder: "@handle or profile link",
+    },
+    {
+      name: "work_sample_url",
+      label: "Work Sample / Drive / Portfolio Link",
+      type: "url",
+      required: true,
+      placeholder: "drive.google.com/... or your sample link",
     },
     {
       name: "hackathon_caption",
-      label: "Write a punchy 2-line caption announcing a BUILDCULT hackathon",
+      label: "Write a 2-line caption announcing a hackathon",
       type: "text",
       required: true,
       placeholder: "Drop a sharp hook and a call-to-action...",

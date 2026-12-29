@@ -1,72 +1,176 @@
 import React, { useState } from "react";
-import Header from "@/components/ui/hero-01-utils/header";
-import { getSiteNavigation } from "@/lib/navigation";
+import Header, { type NavigationSection } from "@/components/ui/hero-01-utils/header";
 import { ShaderMetal } from "@/components/ui/shader-metal";
-import { LiquidGlassTabBar } from "@/components/ui/liquid-glass-tab-bar";
+import EventCard, { type EventCardData } from "@/components/ui/course-design-cards";
+import { EventPassModal } from "@/components/ui/event-pass-modal";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Calendar, Clock, History, Radio } from "lucide-react";
+import {
+  ArrowLeft,
+  Trophy,
+  Cpu,
+  Users2,
+  FolderGit2,
+  Calendar,
+  Flame,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export interface FutureEventsPageProps {
   onBackToHome?: () => void;
   onJoinClick?: () => void;
 }
 
-const CURRENT_YEAR = new Date().getFullYear();
+// Exactly one real event per requested section
+const FUTURE_EVENTS: EventCardData[] = [
+  // 1. Upcoming Hackathons -> Jan Hackathon (Only active event)
+  {
+    id: "hackathon-1",
+    category: "hackathon",
+    colorClass: "green",
+    date: "January 2026",
+    title: "Jan Hackathon",
+    location: "IRL & Worldwide Virtual",
+    tag: "Flagship Hackathon",
+    description:
+      "The official flagship 48-hour builder hackathon by BUILDCULT. Bringing together top developers, designers, and creators to ship tangible projects with peer reviews and ecosystem grants.",
+    progressLabel: "Registrations",
+    progressPercent: "85%",
+    progressValue: "85% Capacity",
+    imgSrc1: "/aman.jpg",
+    imgSrc2: "/armaan-portrait.jpg",
+    imgSrc3: "/sameer-portrait.jpg",
+    countdownText: "Get ID Pass",
+  },
 
-const EVENT_SECTIONS = [
+  // 2. Tech Events -> To Be Announced Soon
   {
-    id: "past",
-    label: "Past Events",
-    badge: "ARCHIVE",
-    title: "Past Events",
-    subtitle: "Previous BUILDCULT hackathons, meetups, and community sprints.",
-    statusText: "To Be Announced Soon",
+    id: "tech-1",
+    category: "tech-event",
+    colorClass: "blue",
+    date: "To Be Announced Soon",
+    title: "Tech Workshop & Speaker Session",
+    location: "To Be Announced Soon",
+    tag: "Upcoming Event",
     description:
-      "We are curating our complete archive of past hackathons, builder jams, and showcase highlights. Details will be announced soon.",
-    icon: History,
-    accentClass: "text-sky-400 bg-sky-500/10 border-sky-500/20",
+      "Hands-on interactive technical session covering engineering pipelines, modern web architectures, and high-performance React. Dates and speaker line-up will be announced soon.",
+    progressLabel: "Status",
+    progressPercent: "20%",
+    progressValue: "To Be Announced Soon",
+    imgSrc1: "/sameer-portrait.jpg",
+    imgSrc2: "/rishita-portrait.jpg",
+    countdownText: "To Be Announced Soon",
   },
+
+  // 3. Meets -> To Be Announced Soon
   {
-    id: "future",
-    label: "Future Events",
-    badge: "UPCOMING",
-    title: "Future Events",
-    subtitle: "Upcoming flagship hackathons, tech sessions, and community meets.",
-    statusText: "To Be Announced Soon",
+    id: "meet-1",
+    category: "meet",
+    colorClass: "orange",
+    date: "To Be Announced Soon",
+    title: "BUILDCULT IRL Community Meet",
+    location: "To Be Announced Soon",
+    tag: "Upcoming Meet",
     description:
-      "Our upcoming season schedule, hackathon dates, and speaker lineups are being finalized. Stay tuned — announcements dropping soon.",
-    icon: Calendar,
-    accentClass: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+      "In-person meetup for builders, creators, and developers. Bring your laptops, share prototypes, and hang out directly with the core team. Venue and timing to be announced soon.",
+    progressLabel: "Status",
+    progressPercent: "15%",
+    progressValue: "To Be Announced Soon",
+    imgSrc1: "/aman.jpg",
+    imgSrc2: "/armaan-portrait.jpg",
+    imgSrc3: "/pragya-portrait.jpg",
+    countdownText: "To Be Announced Soon",
   },
+
+  // 4. Project Meet -> To Be Announced Soon
   {
-    id: "ongoing",
-    label: "Ongoing",
-    badge: "LIVE NOW",
-    title: "Ongoing Events",
-    subtitle: "Active sprints, live challenges, and current community builds.",
-    statusText: "To Be Announced Soon",
+    id: "proj-1",
+    category: "project-meet",
+    colorClass: "purple",
+    date: "To Be Announced Soon",
+    title: "Project Meet & Builder Squad Review",
+    location: "To Be Announced Soon",
+    tag: "Upcoming Sync",
     description:
-      "Live sprint tracks and ongoing community challenges will appear here as soon as the next wave kicks off. To be announced soon.",
-    icon: Radio,
-    accentClass: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+      "Collaborative sprint review and milestone sync for active builder squads and open-source initiatives. Schedule to be announced soon.",
+    progressLabel: "Status",
+    progressPercent: "10%",
+    progressValue: "To Be Announced Soon",
+    imgSrc1: "/sameer-portrait.jpg",
+    imgSrc2: "/saiansh-portrait.jpg",
+    countdownText: "To Be Announced Soon",
   },
-] as const;
+];
+
+type CategoryFilter = "all" | "hackathon" | "tech-event" | "meet" | "project-meet";
 
 export function FutureEventsPage({ onBackToHome, onJoinClick }: FutureEventsPageProps) {
-  // 0 = Past, 1 = Future, 2 = Ongoing
-  const [activeTab, setActiveTab] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("all");
+  const [rsvpModalEvent, setRsvpModalEvent] = useState<EventCardData | null>(null);
+  const [passModalEvent, setPassModalEvent] = useState<EventCardData | null>(null);
 
-  const navigationData = getSiteNavigation("events", {
-    onHome: onBackToHome,
-    onJoin: onJoinClick,
-  });
+  const navigationData: NavigationSection[] = [
+    {
+      title: "Home",
+      href: "#",
+      onClick: (e) => {
+        e.preventDefault();
+        if (onBackToHome) onBackToHome();
+      },
+    },
+    {
+      title: "Core",
+      href: "#core",
+      onClick: (e) => {
+        e.preventDefault();
+        window.location.hash = "#core";
+      },
+    },
+    {
+      title: "Past Events",
+      href: "#past-events",
+      onClick: (e) => {
+        e.preventDefault();
+        if (onBackToHome) {
+          onBackToHome();
+          setTimeout(() => {
+            const el = document.getElementById("past-events");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }, 100);
+        }
+      },
+    },
+    {
+      title: "Services",
+      href: "#services",
+      onClick: (e) => {
+        e.preventDefault();
+        window.location.hash = "#services";
+      },
+    },
+    {
+      title: "Future Events",
+      href: "#future-events",
+      isActive: true,
+    },
+    {
+      title: "Join Us",
+      href: "#join-us",
+      onClick: (e) => {
+        e.preventDefault();
+        if (onJoinClick) onJoinClick();
+        else window.location.hash = "#join-us";
+      },
+    },
+  ];
 
-  const currentSection = activeTab !== null ? EVENT_SECTIONS[activeTab] : null;
-  const ActiveIcon = currentSection?.icon;
+  const hackathon = FUTURE_EVENTS.find((e) => e.category === "hackathon")!;
+  const techEvent = FUTURE_EVENTS.find((e) => e.category === "tech-event")!;
+  const meet = FUTURE_EVENTS.find((e) => e.category === "meet")!;
+  const projectMeet = FUTURE_EVENTS.find((e) => e.category === "project-meet")!;
 
   return (
     <div className="relative min-h-screen bg-background text-foreground flex flex-col overflow-x-hidden selection:bg-primary/20">
-      {/* Liquid ShaderMetal Canvas Background */}
+      {/* Liquid ShaderMetal Canvas Background (Theme-Aware, Hardware-Accelerated) */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-40 dark:opacity-65 transition-opacity duration-700">
         <ShaderMetal
           metal="chrome"
@@ -90,12 +194,7 @@ export function FutureEventsPage({ onBackToHome, onJoinClick }: FutureEventsPage
         {/* Navigation Bar */}
         <Header
           navigationData={navigationData}
-          onCollaborateClick={
-            onJoinClick ||
-            (() => {
-              window.location.hash = "#join-us";
-            })
-          }
+          onCollaborateClick={onJoinClick || (() => { window.location.hash = "#join-us"; })}
         />
 
         {/* Top Back Home & Breadcrumb */}
@@ -115,67 +214,264 @@ export function FutureEventsPage({ onBackToHome, onJoinClick }: FutureEventsPage
           </div>
         </div>
 
-        {/* Center Hero + Large Liquid Glass Tab Bar */}
-        <main className="container mx-auto px-4 flex-1 flex flex-col items-center justify-center py-8 max-w-6xl gap-8">
-          <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold glass-badge">
-              <Calendar className="h-3.5 w-3.5 text-primary" />
-              <span>BUILDCULT EVENTS</span>
-            </div>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight leading-tight">
-              <span className="glass-heading">EXPLORE </span>
-              <span className="font-serif italic font-normal glass-accent">EVENTS</span>
-            </h1>
-            <p className="text-sm sm:text-base glass-subtext max-w-lg mx-auto">
-              Select Past, Future, or Ongoing below to view event updates.
-            </p>
+        {/* Hero Section of Future Events */}
+        <section className="container mx-auto px-4 pt-10 pb-12 max-w-4xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold glass-badge mb-5">
+            <Calendar className="h-3.5 w-3.5 text-primary" />
+            <span>FUTURE EVENTS</span>
           </div>
 
-          {/* Big Centered Liquid Glass 3-Tab Switcher */}
-          <div className="w-full">
-            <LiquidGlassTabBar
-              labels={["Past", "Future", "Ongoing"]}
-              defaultIndex={1}
-              onChange={(idx) => setActiveTab(idx)}
-            />
-          </div>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold tracking-tight leading-tight md:leading-none">
+            <span className="glass-heading">WHAT'S </span>
+            <span className="font-serif italic font-normal glass-accent">NEXT</span>
+          </h1>
 
-          {/* Opened Section Panel (shows after clicking a tab) */}
-          {currentSection && ActiveIcon && (
-            <section className="w-full max-w-3xl rounded-3xl glass-panel border border-border/60 p-7 sm:p-10 shadow-2xl animate-in fade-in slide-in-from-bottom-3 duration-300 text-center space-y-5">
-              <div className="flex flex-col items-center gap-3">
-                <div
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${currentSection.accentClass}`}
+          <p className="mt-4 text-base sm:text-lg glass-subtext max-w-xl mx-auto leading-relaxed">
+            The next milestones on the BUILDCULT radar. One focused gathering for each dimension of our community.
+          </p>
+
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+            {[
+              { id: "all", label: "All Events", icon: Flame },
+              { id: "hackathon", label: "Hackathons", icon: Trophy },
+              { id: "tech-event", label: "Tech Events", icon: Cpu },
+              { id: "meet", label: "Meets", icon: Users2 },
+              { id: "project-meet", label: "Project Meet", icon: FolderGit2 },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isActive = selectedCategory === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setSelectedCategory(tab.id as CategoryFilter)}
+                  className={cn(
+                    "flex items-center gap-2 px-4 py-2 rounded-full font-mono text-xs font-medium transition-all duration-300 cursor-pointer border shadow-sm",
+                    isActive
+                      ? "bg-primary text-primary-foreground border-primary shadow-md scale-105"
+                      : "bg-card/70 dark:bg-card/40 backdrop-blur-md border-border/60 text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                  )}
                 >
-                  <ActiveIcon className="h-6 w-6" />
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 4 Dedicated Sections — Exactly 1 Event Each */}
+        <main className="container mx-auto px-4 max-w-5xl pb-24 space-y-16">
+          {/* SECTION 1: UPCOMING HACKATHONS */}
+          {(selectedCategory === "all" || selectedCategory === "hackathon") && (
+            <section id="hackathons" className="space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-border/40">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm">
+                  <Trophy className="h-5 w-5" />
                 </div>
-                <span className="font-mono text-[11px] uppercase tracking-widest px-3 py-0.5 rounded-full glass-badge text-muted-foreground">
-                  {currentSection.badge}
-                </span>
-                <h2 className="text-2xl sm:text-4xl font-display font-extrabold tracking-tight glass-heading">
-                  {currentSection.title}
-                </h2>
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
-                  {currentSection.subtitle}
-                </p>
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight glass-heading">
+                    1. Upcoming Hackathons
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    48-hour build sprint with mentorship, peer reviews, and demo spotlights.
+                  </p>
+                </div>
               </div>
 
-              <div className="rounded-2xl bg-muted/40 border border-border/50 px-6 py-8 space-y-3">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/25 font-mono text-xs font-semibold">
-                  <Clock className="h-3.5 w-3.5" />
-                  <span>{currentSection.statusText}</span>
+              <div className="max-w-2xl">
+                <EventCard
+                  data={{
+                    ...hackathon,
+                    onActionClick: () => setRsvpModalEvent(hackathon),
+                  }}
+                />
+              </div>
+            </section>
+          )}
+
+          {/* SECTION 2: TECH EVENTS */}
+          {(selectedCategory === "all" || selectedCategory === "tech-event") && (
+            <section id="tech-events" className="space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-border/40">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-sm">
+                  <Cpu className="h-5 w-5" />
                 </div>
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
-                  {currentSection.description}
-                </p>
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight glass-heading">
+                    2. Tech Events
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    Deep-dive interactive technical sessions and speaker teardowns.
+                  </p>
+                </div>
+              </div>
+
+              <div className="max-w-2xl">
+                <EventCard
+                  data={{
+                    ...techEvent,
+                    onActionClick: () => setRsvpModalEvent(techEvent),
+                  }}
+                />
+              </div>
+            </section>
+          )}
+
+          {/* SECTION 3: MEETS */}
+          {(selectedCategory === "all" || selectedCategory === "meet") && (
+            <section id="meets" className="space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-border/40">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm">
+                  <Users2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight glass-heading">
+                    3. Meets
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    In-person community hangouts, casual builder jams, and campus networking.
+                  </p>
+                </div>
+              </div>
+
+              <div className="max-w-2xl">
+                <EventCard
+                  data={{
+                    ...meet,
+                    onActionClick: () => setRsvpModalEvent(meet),
+                  }}
+                />
+              </div>
+            </section>
+          )}
+
+          {/* SECTION 4: PROJECT MEET */}
+          {(selectedCategory === "all" || selectedCategory === "project-meet") && (
+            <section id="project-meet" className="space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-border/40">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20 shadow-sm">
+                  <FolderGit2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight glass-heading">
+                    4. Project Meet
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    Internal squad sync and milestone reviews for active projects shipping with BUILDCULT.
+                  </p>
+                </div>
+              </div>
+
+              <div className="max-w-2xl">
+                <EventCard
+                  data={{
+                    ...projectMeet,
+                    onActionClick: () => setRsvpModalEvent(projectMeet),
+                  }}
+                />
               </div>
             </section>
           )}
         </main>
 
+        {/* RSVP Confirmation Modal */}
+        {rsvpModalEvent && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md animate-in fade-in duration-200"
+            onClick={() => setRsvpModalEvent(null)}
+          >
+            <div
+              className="relative w-full max-w-md rounded-3xl p-7 glass-panel shadow-2xl border border-border/80 bg-card space-y-5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-border/40 pb-4">
+                <span className="font-mono text-xs uppercase text-primary font-semibold">
+                  Reserve Spot
+                </span>
+                <button
+                  onClick={() => setRsvpModalEvent(null)}
+                  className="text-muted-foreground hover:text-foreground text-lg leading-none cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div>
+                <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground">
+                  {rsvpModalEvent.date}
+                </span>
+                <h3 className="text-xl font-display font-bold mt-2 text-foreground">
+                  {rsvpModalEvent.title}
+                </h3>
+                {rsvpModalEvent.location && (
+                  <p className="font-mono text-xs text-muted-foreground mt-1">
+                    📍 {rsvpModalEvent.location}
+                  </p>
+                )}
+                <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
+                  {rsvpModalEvent.description}
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-muted/40 p-4 border border-border/40 text-xs font-mono space-y-1">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Status:</span>
+                  <span className="text-emerald-400 font-semibold">Open for Registration</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Capacity:</span>
+                  <span>{rsvpModalEvent.progressValue}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Timeline:</span>
+                  <span>{rsvpModalEvent.countdownText}</span>
+                </div>
+              </div>
+
+              <div className="flex gap-3 pt-2">
+                {rsvpModalEvent.category === "hackathon" ? (
+                  <Button
+                    onClick={() => {
+                      const ev = rsvpModalEvent;
+                      setRsvpModalEvent(null);
+                      setPassModalEvent(ev);
+                    }}
+                    className="flex-1 rounded-full h-11 text-xs font-semibold glass-badge hover:border-white/50 cursor-pointer"
+                  >
+                    Jan Hackathon ID Portal
+                  </Button>
+                ) : (
+                  <Button
+                    disabled
+                    className="flex-1 rounded-full h-11 text-xs font-semibold opacity-60 cursor-not-allowed"
+                  >
+                    To Be Announced Soon
+                  </Button>
+                )}
+                <Button
+                  variant="outline"
+                  onClick={() => setRsvpModalEvent(null)}
+                  className="rounded-full h-11 text-xs px-5 cursor-pointer"
+                >
+                  Close
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Instant Shareable VIP Pass Modal */}
+        {passModalEvent && (
+          <EventPassModal
+            event={passModalEvent}
+            onClose={() => setPassModalEvent(null)}
+          />
+        )}
+
         {/* Footer */}
         <footer className="py-8 text-center text-xs font-mono text-muted-foreground border-t border-border/30">
-          <p>&copy; {CURRENT_YEAR} BUILDCULT · Liquid Metal Architecture</p>
+          <p>&copy; {new Date().getFullYear()} BUILDCULT · Liquid Metal Architecture</p>
         </footer>
       </div>
     </div>

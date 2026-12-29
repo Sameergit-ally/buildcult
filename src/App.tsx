@@ -13,7 +13,6 @@ import PerspectiveTunnelHero from "@/components/ui/perspective-tunnel-hero";
 import GradientOrb from "@/components/ui/gradient-orb";
 import { Sparkles } from "lucide-react";
 import { PittiPitti } from "@/components/PittiPitti/PittiPitti";
-import { getSiteNavigation } from "@/lib/navigation";
 
 export type PageRoute =
   | "home"
@@ -204,13 +203,66 @@ export default function App() {
           <AgencyHeroSection
             onJoinClick={navigateToJoin}
             onCollaborateClick={navigateToContact}
-            navigationData={getSiteNavigation("home", {
-              onHome: navigateToHome,
-              onCore: navigateToCore,
-              onEvents: navigateToFutureEvents,
-              onServices: navigateToServices,
-              onJoin: navigateToJoin,
-            })}
+            navigationData={[
+              {
+                title: "3D Intro",
+                href: "#intro",
+                onClick: (e) => {
+                  e.preventDefault();
+                  setShowTunnel(true);
+                },
+              },
+              {
+                title: "Home",
+                href: "#home",
+                isActive: true,
+              },
+              {
+                title: "Core",
+                href: "#core",
+                onClick: (e) => {
+                  e.preventDefault();
+                  navigateToCore();
+                },
+              },
+              {
+                title: "Past Events",
+                href: "#past-events",
+              },
+              {
+                title: "Future Events",
+                href: "#future-events",
+                onClick: (e) => {
+                  e.preventDefault();
+                  navigateToFutureEvents();
+                },
+              },
+              {
+                title: "Services",
+                href: "#services",
+                onClick: (e) => {
+                  e.preventDefault();
+                  navigateToServices();
+                },
+              },
+              {
+                title: "Info & FAQ",
+                href: "#info",
+                onClick: (e) => {
+                  e.preventDefault();
+                  const el = document.getElementById("info");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                },
+              },
+              {
+                title: "Join Us",
+                href: "#join-us",
+                onClick: (e) => {
+                  e.preventDefault();
+                  navigateToJoin();
+                },
+              },
+            ]}
           />
         )}
       </div>

@@ -22,16 +22,16 @@ export interface AgencyHeroSectionProps {
 
 const DEFAULT_AVATARS: AvatarList[] = [
   {
-    image: "/sponsors/p-sponsor-3.png",
+    image: "/aman.jpg",
   },
   {
-    image: "/sponsors/p-sponsor-4.png",
+    image: "/armaan-portrait.jpg",
   },
   {
-    image: "/sponsors/p-sponsor-5.png",
+    image: "/sameer-portrait.jpg",
   },
   {
-    image: "/sponsors/p-sponsor-1.png",
+    image: "/rishita-portrait.jpg",
   },
 ];
 
@@ -46,8 +46,8 @@ const DEFAULT_NAVIGATION: NavigationSection[] = [
     href: "#core",
   },
   {
-    title: "Events",
-    href: "#events",
+    title: "Past Events",
+    href: "#past-events",
   },
   {
     title: "Services",
